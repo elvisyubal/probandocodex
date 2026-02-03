@@ -24,3 +24,13 @@ python app.py
 Luego abre `http://localhost:5000` y pega la URL del video.
 
 > Nota: La disponibilidad de formatos depende del contenido y la plataforma.
+
+## Vista previa rápida
+
+Si aún no tienes dependencias instaladas, puedes abrir la interfaz estática para ver el flujo:
+
+```bash
+python -m http.server 8000
+```
+
+Luego visita `http://localhost:8000/preview.html`.
