@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descargador Multimedia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card__header">
+          <h1>Descargador de videos y audio</h1>
+          <p>Compatible con YouTube, Facebook y TikTok. Elige un formato y descarga.</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form class="form" action="{{ url_for('download') }}" method="post">
+          <label class="form__label" for="url">URL del video</label>
+          <input
+            class="form__input"
+            type="url"
+            id="url"
+            name="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+          />
+
+          <label class="form__label" for="format">Formato</label>
+          <select class="form__input" id="format" name="format">
+            {% for key, label in formats.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <button class="button" type="submit">Descargar</button>
+        </form>
+      </section>
+
+      <section class="tips">
+        <h2>Consejos rápidos</h2>
+        <ul>
+          <li>Para audio, selecciona MP3 o M4A.</li>
+          <li>Si un formato falla, prueba con "Mejor calidad".</li>
+          <li>El proceso depende de la disponibilidad del video.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

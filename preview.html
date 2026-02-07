@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descargador Multimedia (Vista previa)</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card__header">
+          <h1>Descargador de videos y audio</h1>
+          <p>Compatible con YouTube, Facebook y TikTok. Elige un formato y descarga.</p>
+        </header>
+
+        <div class="alert" role="status">
+          <p>Vista previa estática. Para descargar necesitas ejecutar la app Flask.</p>
+        </div>
+
+        <form class="form">
+          <label class="form__label" for="url">URL del video</label>
+          <input
+            class="form__input"
+            type="url"
+            id="url"
+            name="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+          />
+
+          <label class="form__label" for="format">Formato</label>
+          <select class="form__input" id="format" name="format">
+            <option value="best">Mejor calidad (video+audio)</option>
+            <option value="mp4">MP4 (video)</option>
+            <option value="mp3">MP3 (audio)</option>
+            <option value="webm">WEBM (video)</option>
+            <option value="m4a">M4A (audio)</option>
+          </select>
+
+          <button class="button" type="button">Descargar</button>
+        </form>
+      </section>
+
+      <section class="tips">
+        <h2>Consejos rápidos</h2>
+        <ul>
+          <li>Para audio, selecciona MP3 o M4A.</li>
+          <li>Si un formato falla, prueba con "Mejor calidad".</li>
+          <li>El proceso depende de la disponibilidad del video.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
